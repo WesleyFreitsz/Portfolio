@@ -1,93 +1,36 @@
-import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import nodemailer from 'nodemailer';
+import { createLimiter, readMessage } from '../../../contact/message';
 
-export const dynamic = "force-dynamic";
+const HOUR = 60 * 60 * 1000;
+// shortcut: o limite vale por instância da função; usar um contador externo se aparecer abuso.
+const allow = createLimiter(3, HOUR);
 
-export async function POST(req: NextRequest) {
+const answer = (status: number, detail: string) => Response.json({ detail }, { status });
+
+export async function POST(request: Request): Promise<Response> {
+  const { GMAIL_USER: user, GMAIL_APP_PASSWORD: pass } = process.env;
+  if (!user || !pass) return answer(503, 'O formulário está desligado. Me escreva por e-mail.');
+  if (Number(request.headers.get('content-length')) > 20_000) return answer(413, 'Mensagem grande demais.');
+
+  const reading = readMessage(await request.json().catch(() => null));
+  if ('trap' in reading) return answer(200, 'Mensagem enviada.');
+  if ('problem' in reading) return answer(400, reading.problem);
+
+  const address = request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local';
+  if (!allow(address)) return answer(429, 'Você já mandou algumas mensagens. Tente de novo daqui a uma hora.');
+
+  const { name, email, text } = reading.message;
   try {
-    const { name, email, message } = await req.json();
-
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Todos os campos são obrigatórios." },
-        { status: 400 },
-      );
-    }
-
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
-      },
+    await nodemailer.createTransport({ service: 'gmail', auth: { user, pass } }).sendMail({
+      from: { name: 'Portfólio', address: user },
+      to: user,
+      replyTo: { name, address: email },
+      subject: `Portfólio: mensagem de ${name}`,
+      text: `${text}\n\n${name}\n${email}`,
     });
-
-    // Email que você recebe
-    await transporter.sendMail({
-      from: `"Portfólio WJ" <${process.env.GMAIL_USER}>`,
-      to: process.env.GMAIL_USER,
-      replyTo: email,
-      subject: `[Portfólio] Nova mensagem de ${name}`,
-      html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #0f0d1a; color: #f0eef6; border-radius: 12px;">
-          <h2 style="color: #7c6ff7; margin-bottom: 24px;">Nova mensagem do portfólio</h2>
-
-          <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 10px 0; color: #9490b0; width: 100px; vertical-align: top;">Nome</td>
-              <td style="padding: 10px 0; font-weight: 600;">${name}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px 0; color: #9490b0; vertical-align: top;">Email</td>
-              <td style="padding: 10px 0;">
-                <a href="mailto:${email}" style="color: #a78bfa;">${email}</a>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 10px 0; color: #9490b0; vertical-align: top;">Mensagem</td>
-              <td style="padding: 10px 0; line-height: 1.6; white-space: pre-wrap;">${message}</td>
-            </tr>
-          </table>
-
-          <hr style="border: none; border-top: 1px solid #1e1a35; margin: 24px 0;" />
-          <p style="color: #9490b0; font-size: 12px; margin: 0;">
-            Respondendo para: <a href="mailto:${email}" style="color: #7c6ff7;">${email}</a>
-          </p>
-        </div>
-      `,
-    });
-
-    // Email de confirmação para quem enviou
-    await transporter.sendMail({
-      from: `"Wesley Junior" <${process.env.GMAIL_USER}>`,
-      to: email,
-      subject: "Recebi sua mensagem! ✉️",
-      html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #0f0d1a; color: #f0eef6; border-radius: 12px;">
-          <h2 style="color: #7c6ff7; margin-bottom: 8px;">Olá, ${name}! 👋</h2>
-          <p style="color: #9490b0; margin-bottom: 24px;">
-            Recebi sua mensagem e entrarei em contato em breve.
-          </p>
-
-          <div style="background: #1e1a35; border-radius: 8px; padding: 20px; border-left: 3px solid #7c6ff7;">
-            <p style="color: #9490b0; font-size: 12px; margin: 0 0 8px;">Sua mensagem:</p>
-            <p style="margin: 0; line-height: 1.6; white-space: pre-wrap;">${message}</p>
-          </div>
-
-          <hr style="border: none; border-top: 1px solid #1e1a35; margin: 24px 0;" />
-          <p style="color: #9490b0; font-size: 12px; margin: 0;">
-            Wesley Junior · Desenvolvedor Fullstack · Londrina - PR
-          </p>
-        </div>
-      `,
-    });
-
-    return NextResponse.json({ success: true });
-  } catch (err) {
-    console.error("Erro ao enviar email:", err);
-    return NextResponse.json(
-      { error: "Falha ao enviar mensagem. Tente novamente." },
-      { status: 500 },
-    );
+  } catch (error) {
+    console.error('O e-mail do formulário não saiu', error instanceof Error ? error.message : error);
+    return answer(502, 'A mensagem não saiu. Tente de novo ou me escreva por e-mail.');
   }
+  return answer(200, 'Mensagem enviada. Respondo por e-mail.');
 }

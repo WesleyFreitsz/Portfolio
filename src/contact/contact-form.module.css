@@ -1,0 +1,44 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.125rem;
+  align-content: start;
+}
+
+.form label {
+  display: grid;
+  gap: 0.375rem;
+  font-weight: 550;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid rgb(28 9 3 / 55%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 82%);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.form .trap {
+  position: absolute;
+  left: -200vw;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.result {
+  align-self: center;
+  font-weight: 550;
+}
