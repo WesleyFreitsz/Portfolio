@@ -563,6 +563,12 @@
   color: var(--soft);
 }
 
+@media (max-width: 459px) {
+  .name span {
+    display: none;
+  }
+}
+
 @media (min-width: 560px) {
   .numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));

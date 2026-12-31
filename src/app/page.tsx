@@ -109,7 +109,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <header className={styles.bar}>
         <a className={styles.name} href="#inicio">
-          Wesley Junior
+          Wesley <span>&nbsp;Junior</span>
         </a>
         <nav aria-label="Principal">
           <a href="#projetos">Projetos</a>
