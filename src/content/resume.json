@@ -1,0 +1,121 @@
+{
+  "name": "Wesley Junior",
+  "email": "wesleyviniciusfreitas.jr@gmail.com",
+  "phone": "(43) 99956-7359",
+  "city": "Londrina, PR",
+  "links": {
+    "LinkedIn": "https://www.linkedin.com/in/wesleyfreitasz/",
+    "GitHub": "https://github.com/WesleyFreitsz",
+    "Portfólio": "https://portfolio-eta-plum-95.vercel.app/"
+  },
+  "summary": "Desenvolvedor Full Stack com experiência em aplicações escaláveis, ferramentas corporativas e plataformas de alta performance. Trabalha de ponta a ponta no ecossistema JavaScript/TypeScript, com Angular, React, Next.js, Node.js e NestJS. Experiência prática com Backend For Frontend (BFF), Clean Architecture, microsserviços e arquiteturas orientadas a eventos. Usa IA no desenvolvimento e no produto (Claude Code, OpenCode, Model Context Protocol). Inglês avançado (B2+), usado em documentação técnica, conversação e rituais ágeis com times globais.",
+  "skills": [
+    { "area": "Frontend", "items": "Angular, React, Next.js, Material UI (MUI), Tailwind CSS" },
+    { "area": "Backend", "items": "TypeScript, Node.js, NestJS, Java, Python, C#, .NET" },
+    {
+      "area": "Arquitetura & IA",
+      "items": "BFF, Clean Architecture, Hexagonal Architecture, Microsserviços, DDD, CQRS, Event-Driven, Claude Code, OpenCode, MCP"
+    },
+    {
+      "area": "Testes & Qualidade",
+      "items": "Jest, React Testing Library, Clean Code, Code Review, Testes Unitários e E2E"
+    },
+    {
+      "area": "Infraestrutura & BD",
+      "items": "Git, PostgreSQL, SQL Server, MongoDB, Redis, Prisma, TypeORM, MikroORM, Docker, AWS (ECS, SQS, S3)"
+    }
+  ],
+  "jobs": [
+    {
+      "role": "Desenvolvedor Full Stack",
+      "company": "Fortmobile Contabilidade Digital",
+      "start": "10/2026",
+      "end": "Atual",
+      "stack": ["NestJS", "Angular", "PostgreSQL", "Claude", "MCP"],
+      "brief": "Emissão de nota fiscal em lote e por WhatsApp com IA, e automação das obrigações contábeis do mês.",
+      "items": [
+        "Emissão de NFS-e de ponta a ponta com NestJS e Angular: notas em lote por tabela ou planilha, importação de PDF com fila de leitura e reenvio automático de nota recusada.",
+        "Bot de WhatsApp que emite nota fiscal por conversa, com IA (Claude e MCP), acesso por PIN, limite de uso e validação de assinatura nos webhooks.",
+        "Automação das obrigações contábeis do mês com filas e tarefas agendadas, integradas ao Jira e ao Slack.",
+        "Consulta automática de pagamentos na Receita Federal e controle de guias, licenças e vencimentos.",
+        "Erros fiscais explicados em linguagem clara para o cliente, e revisão de código do front-end."
+      ]
+    },
+    {
+      "role": "Desenvolvedor Full Stack",
+      "company": "WCheck",
+      "start": "10/2025",
+      "end": "04/2026",
+      "stack": ["React", "Material UI", "NestJS", "PostgreSQL", "Python"],
+      "brief": "Emissão e integração de notas fiscais, BFF e bots internos em Python.",
+      "items": [
+        "Desenvolvimento de aplicações full stack com React e Material UI no frontend, com foco em performance e padronização visual.",
+        "Integrações complexas no backend com Node.js e NestJS, incluindo módulos de emissão e integração fiscal corporativa (NF-e e NFS-e).",
+        "Integração entre serviços com o padrão BFF (Backend For Frontend) para otimizar o consumo da interface.",
+        "Automações internas com Python: bots de processos, monitoramento via web scraping e extração de informações (OCR).",
+        "Modelagem e otimização de queries no PostgreSQL e uso de IA (Claude Code) para revisão e produtividade."
+      ]
+    },
+    {
+      "role": "Desenvolvedor Front-end",
+      "company": "Ana Gaming",
+      "sector": "setor de iGaming",
+      "start": "05/2025",
+      "end": "10/2025",
+      "stack": ["React", "Next.js", "Tailwind CSS"],
+      "brief": "Interfaces de alta performance e gamificação para uma plataforma de iGaming.",
+      "items": [
+        "Construção de interfaces responsivas e de alta performance com React, Next.js e Tailwind CSS.",
+        "Funcionalidades e elementos de gamificação voltados à retenção, ao engajamento e à experiência do usuário.",
+        "Integração de aplicações SPA com serviços backend RESTful em um ambiente de rápida evolução técnica."
+      ]
+    },
+    {
+      "role": "Desenvolvedor Full Stack",
+      "company": "IBM",
+      "start": "03/2024",
+      "end": "03/2025",
+      "stack": ["Java", "C#", ".NET", "React", "Angular"],
+      "brief": "APIs e aplicações corporativas para parceiros de grande porte, com time global.",
+      "items": [
+        "APIs e aplicações corporativas para parceiros de grande porte, com Java, C# e .NET no backend.",
+        "Desenvolvimento e manutenção de interfaces com React e Angular.",
+        "Comunicação técnica em inglês para alinhamentos, documentação e rituais diários com o time global."
+      ]
+    },
+    {
+      "role": "Desenvolvedor Trainee Front-end",
+      "company": "G&P",
+      "start": "01/2023",
+      "end": "03/2024",
+      "stack": ["React", "Figma"],
+      "brief": "Interfaces em React e protótipos de alta fidelidade no Figma.",
+      "items": [
+        "Desenvolvimento de interfaces modernas e responsivas no ecossistema React.",
+        "Prototipagem de telas de alta fidelidade e pré-design de fluxos UX/UI no Figma."
+      ]
+    },
+    {
+      "role": "Desenvolvedor Full Stack Freelancer",
+      "company": "Codie",
+      "start": "01/2022",
+      "end": "10/2023",
+      "stack": ["Node.js", "Next.js"],
+      "brief": "Aplicações web, automações e APIs sob demanda.",
+      "items": [
+        "Aplicações web sob demanda, automações e APIs personalizadas de ponta a ponta.",
+        "Soluções full stack com foco em escalabilidade, com Clean Architecture e monólitos modulares."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "course": "Bacharelado em Análise e Desenvolvimento de Sistemas",
+      "school": "Universidade FaSul",
+      "period": "2025 – 2027"
+    }
+  ],
+  "certificates": ["CS50: Ciência da Computação, Harvard University", "Oracle Cloud"],
+  "courses": ["Frontend Completo, Danki Code"],
+  "languages": ["Português nativo", "Inglês avançado (B2+)", "Espanhol básico"]
+}

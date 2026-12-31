@@ -1,51 +1,29 @@
-import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
-import "./globals.css";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { Header } from "@/components";
-import { ThemeProvider } from "@/contexts/theme-context";
-import { ScrollProvider } from "@/contexts/scroll-context";
-import { CustomCursor } from "@/components/custom-cursor";
-import { ScrollProgress } from "@/components/scroll-progress";
-import { ScrollSpy } from "@/components/scroll-spy";
+import type { Metadata, Viewport } from 'next';
+import { Archivo } from 'next/font/google';
+import type { ReactNode } from 'react';
+import './globals.css';
 
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["400", "500", "600", "700", "800"],
-});
+const text = Archivo({ subsets: ['latin'], variable: '--text', axes: ['wdth'] });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm",
-  weight: ["300", "400", "500"],
-});
+const site = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3109');
+const title = 'Wesley Junior, desenvolvedor full stack';
+const description = 'Software que dá gosto de usar. Dez projetos com site no ar e código aberto, em Angular, React, NestJS e Python.';
 
 export const metadata: Metadata = {
-  title: "Wesley Junior · Fullstack Developer",
-  description: "Portfólio do Desenvolvedor Fullstack Wesley Junior",
+  metadataBase: new URL(site),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'pt_BR', url: '/', title, description, images: '/previa.jpg' },
+  twitter: { card: 'summary_large_image' },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: '#050505' };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-br" suppressHydrationWarning>
-      <body className={`${syne.variable} ${dmSans.variable}`}>
-        <ThemeProvider>
-          <ScrollProvider>
-            <CustomCursor />
-            <ScrollProgress />
-            <SmoothScroll />
-            <Header />
-            <main data-scroll-container>{children}</main>
-            <ScrollSpy />
-          </ScrollProvider>
-        </ThemeProvider>
-        <div id="modal-root" />
-      </body>
+    <html lang="pt-BR" className={text.variable}>
+      <body>{children}</body>
     </html>
   );
 }
